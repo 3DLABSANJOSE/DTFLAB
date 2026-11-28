@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DTF LAB — Remeras Estampadas</title>
+  <style>
+    :root {
+      --bg-dark: #0f1115;
+      --bg-card: #181b22;
+      --bg-elevated: #222630;
+      --text-main: #f4f6f9;
+      --text-muted: #9aa3b2;
+      --cyan: #00e5ff;
+      --magenta: #ff2a85;
+      --yellow: #ffd60a;
+      --border: rgba(255, 255, 255, 0.09);
+      --accent-grad: linear-gradient(90deg, #00e5ff, #ff2a85, #ffd60a);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .cmyk-bar {
+      height: 4px;
+      width: 100%;
+      background: var(--accent-grad);
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(15, 17, 21, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 64px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-dots {
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    .brand-dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+
+    .dot-c { background: var(--cyan); }
+    .dot-m { background: var(--magenta); }
+    .dot-y { background: var(--yellow); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-ig {
+      border-color: rgba(255, 42, 133, 0.45);
+      color: #ff85b8;
+    }
+
+    .btn-wa {
+      border-color: rgba(0, 229, 255, 0.45);
+      color: var(--cyan);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--magenta), #c81d68);
+      border: none;
+      color: #fff;
+    }
+
+    .btn-cart {
+      background: var(--cyan);
+      color: #090b0e;
+      border: none;
+      font-weight: 800;
+    }
+
+    .badge {
+      background: #090b0e;
+      color: var(--yellow);
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .hero {
+      padding: 32px 0 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    @media (min-width: 820px) {
+      .hero-grid {
+        grid-template-columns: 1.3fr 0.7fr;
+        padding: 16px 0;
+      }
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--cyan);
+      background: rgba(0, 229, 255, 0.1);
+      border: 1px solid rgba(0, 229, 255, 0.25);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.65rem, 4vw, 2.6rem);
+      line-height: 1.15;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 span {
+      background: var(--accent-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      max-width: 60ch;
+      margin-bottom: 16px;
+    }
+
+    .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      font-size: 0.8rem;
+      color: var(--text-main);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 6px;
+    }
+
+    .hero-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .hero-panel h2 {
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      color: var(--yellow);
+    }
+
+    .hero-panel ul {
+      list-style: none;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      display: grid;
+      gap: 6px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 24px 0 16px;
+    }
+
+    .section-head h2 {
+      font-size: 1.3rem;
+      font-weight: 800;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--magenta);
+      color: #fff;
+      border-color: var(--magenta);
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 540px) {
+      .catalog-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 960px) {
+      .catalog-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .mockup-box {
+      position: relative;
+      background: radial-gradient(circle at top, #252a36, #12151b);
+      padding: 16px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 205px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dtf-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: rgba(0, 0, 0, 0.65);
+      color: var(--cyan);
+      border: 1px solid rgba(0, 229, 255, 0.3);
+    }
+
+    .tee-svg {
+      width: 170px;
+      height: 165px;
+      filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.5));
+      transition: transform 0.2s ease;
+    }
+
+    .product-card:hover .tee-svg {
+      transform: scale(1.03);
+    }
+
+    .product-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .product-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .product-title {
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .product-price {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--yellow);
+      white-space: nowrap;
+    }
+
+    .product-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .selectors {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    label.mini-lbl {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    select, input, textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      font-size: 0.86rem;
+      font-family: inherit;
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 60;
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drawer {
+      width: 100%;
+      max-width: 440px;
+      height: 100%;
+      background: var(--bg-card);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+
+    .drawer-header {
+      padding: 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      background: var(--bg-card);
+      z-index: 2;
+    }
+
+    .drawer-content {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .cart-item {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cart-item-title {
+      font-weight: 700;
+      font-size: 0.86rem;
+    }
+
+    .cart-item-meta {
+      color: var(--text-muted);
+      font-size: 0.76rem;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .summary-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+    }
+
+    .checkout-form {
+      display: grid;
+      gap: 10px;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .checkout-form h3 {
+      font-size: 0.95rem;
+      color: var(--cyan);
+    }
+
+    .status-msg {
+      font-size: 0.82rem;
+      padding: 8px 10px;
+      border-radius: 8px;
+      display: none;
+    }
+
+    .status-msg.ok {
+      display: block;
+      background: rgba(0, 229, 255, 0.14);
+      border: 1px solid rgba(0, 229, 255, 0.4);
+      color: var(--cyan);
+    }
+
+    .status-msg.err {
+      display: block;
+      background: rgba(255, 42, 133, 0.15);
+      border: 1px solid rgba(255, 42, 133, 0.45);
+      color: #ff85b8;
+    }
+
+    footer {
+      margin-top: 40px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-card);
+      padding: 20px 0;
+    }
+
+    .footer-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="cmyk-bar"></div>
+
+  <header>
+    <div class="container nav-wrap">
+      <div class="brand">
+        <span class="brand-dots">
+          <span class="dot-c"></span>
+          <span class="dot-m"></span>
+          <span class="dot-y"></span>
+        </span>
+        <span>DTF LAB</span>
+      </div>
+
+      <div class="nav-actions">
+        <a id="igLink" href="https://instagram.com/tu_usuario" target="_blank" rel="noopener noreferrer" class="btn btn-ig">
+          Instagram
+        </a>
+        <a id="waDirectLink" href="https://wa.me/5493447553959" target="_blank" rel="noopener noreferrer" class="btn btn-wa">
+          WhatsApp
+        </a>
+        <button type="button" id="openCartBtn" class="btn btn-cart">
+          Carrito <span class="badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <span class="hero-tag">Estampado DTF · Alta Definición</span>
+          <h1>Remeras estampadas con <span>colores vivos</span> y tacto suave</h1>
+          <p>
+            Diseños urbanos, anime, motor y cultura pop estampados en DTF sobre algodón peinado.
+            Armá tu pedido en segundos y enviá tus datos para coordinar.
+          </p>
+          <div class="hero-chips">
+            <span class="chip">Talles S al XXL</span>
+            <span class="chip">Lavado resistente</span>
+            <span class="chip">Envíos y retiros</span>
+          </div>
+        </div>
+
+        <aside class="hero-panel">
+          <h2>¿Cómo funciona tu pedido?</h2>
+          <ul>
+            <li>1. Elegí diseño, talle y color de remera.</li>
+            <li>2. Sumá las unidades que quieras al carrito.</li>
+            <li>3. Completá tu nombre y datos de contacto.</li>
+            <li>4. Al enviar, sale el pedido directo al vendedor (3447553959).</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <h2>Catálogo de Remeras</h2>
+      <div class="filters" id="filterBar">
+        <button type="button" class="filter-btn active" data-cat="todos">Todos</button>
+        <button type="button" class="filter-btn" data-cat="urbano">Urbano</button>
+        <button type="button" class="filter-btn" data-cat="anime">Anime</button>
+        <button type="button" class="filter-btn" data-cat="motor">Motor & Retro</button>
+      </div>
+    </div>
+
+    <section class="catalog-grid" id="catalogGrid"></section>
+  </main>
+
+  <div class="drawer-backdrop" id="cartDrawer" aria-hidden="true">
+    <aside class="drawer" role="dialog" aria-label="Carrito de compras">
+      <div class="drawer-header">
+        <h3>Tu Carrito</h3>
+        <button type="button" class="btn" id="closeCartBtn">Cerrar</button>
+      </div>
+
+      <div class="drawer-content">
+        <div id="cartItemsContainer"></div>
+
+        <div class="summary-box">
+          <span>Total estimado</span>
+          <span id="cartTotal">$0</span>
+        </div>
+
+        <form class="checkout-form" id="orderForm">
+          <h3>Tus datos para enviar el pedido</h3>
+
+          <div>
+            <label class="mini-lbl" for="customerName">Tu nombre y apellido *</label>
+            <input type="text" id="customerName" name="customerName" placeholder="Ej: Lucas Gómez" required />
+          </div>
+
+          <div>
+            <label class="mini-lbl" for="customerPhone">Tu teléfono / WhatsApp *</label>
+            <input type="tel" id="customerPhone" name="customerPhone" placeholder="Ej: 3447 123456" required />
+          </div>
+
+          <div>
+            <label class="mini-lbl" for="customerCity">Localidad / Dirección o retiro</label>
+            <input type="text" id="customerCity" name="customerCity" placeholder="Ej: San José, Entre Ríos" />
+          </div>
+
+          <div>
+            <label class="mini-lbl" for="customerNotes">Aclaraciones del pedido</label>
+            <textarea id="customerNotes" name="customerNotes" rows="2" placeholder="Ej: Estampa más grande en espalda..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Enviar pedido al vendedor</button>
+          <div class="status-msg" id="formStatus"></div>
+        </form>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    <div class="container footer-wrap">
+      <span>© <span id="yearSpan"></span> DTF LAB — Estampados DTF</span>
+      <div class="nav-actions">
+        <a id="footerIg" href="https://instagram.com/tu_usuario" target="_blank" rel="noopener noreferrer" class="btn btn-ig">Instagram</a>
+        <a id="footerWa" href="https://wa.me/5493447553959" target="_blank" rel="noopener noreferrer" class="btn btn-wa">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const CONFIG = {
+      SELLER_PHONE: "5493447553959",
+      INSTAGRAM_URL: "https://instagram.com/tu_usuario",
+      SELLER_SMS_NUMBER: "",
+      WEBHOOK_URL: ""
+    };
+
+    const PRODUCTS = [
+      {
+        id: "dtf-01",
+        name: "Cyber Ink Glitch",
+        category: "urbano",
+        price: 18500,
+        artType: "glitch",
+        desc: "Estampa frontal CMYK de alta saturación sobre algodón 24/1."
+      },
+      {
+        id: "dtf-02",
+        name: "Shonen Spirit",
+        category: "anime",
+        price: 19500,
+        artType: "bolt",
+        desc: "Trama fina con blanco de respaldo DTF y bordes nítidos."
+      },
+      {
+        id: "dtf-03",
+        name: "Midnight Drift",
+        category: "motor",
+        price: 19000,
+        artType: "drift",
+        desc: "Gráfico estilo retro automotriz con acabado semimate."
+      },
+      {
+        id: "dtf-04",
+        name: "Neon Grid Oversize",
+        category: "urbano",
+        price: 21000,
+        artType: "grid",
+        desc: "Diseño geométrico de gran formato ideal para corte boxy/oversize."
+      },
+      {
+        id: "dtf-05",
+        name: "Cursed Aura",
+        category: "anime",
+        price: 19500,
+        artType: "aura",
+        desc: "Degradados vibrantes y microdetalles sin cuarteo."
+      },
+      {
+        id: "dtf-06",
+        name: "Arcade Cabinet 15kHz",
+        category: "motor",
+        price: 18500,
+        artType: "arcade",
+        desc: "Homenaje a los salones arcade clásicos con colores vivos."
+      }
+    ];
+
+    const SIZES = ["S", "M", "L", "XL", "XXL"];
+    const TEE_COLORS = ["Negro", "Blanco"];
+
+    let cart = [];
+    let activeCategory = "todos";
+
+    const catalogGrid = document.getElementById("catalogGrid");
+    const cartDrawer = document.getElementById("cartDrawer");
+    const cartItemsContainer = document.getElementById("cartItemsContainer");
+    const cartCount = document.getElementById("cartCount");
+    const cartTotal = document.getElementById("cartTotal");
+    const orderForm = document.getElementById("orderForm");
+    const formStatus = document.getElementById("formStatus");
+
+    function formatMoney(amount) {
+      return "$" + Number(amount).toLocaleString("es-AR");
+    }
+
+    function renderDTFArtwork(artType) {
+      switch (artType) {
+        case "glitch":
+          return `
+            <rect x="64" y="68" width="42" height="6" rx="2" fill="#00e5ff"/>
+            <rect x="68" y="72" width="42" height="6" rx="2" fill="#ff2a85"/>
+            <rect x="66" y="76" width="36" height="5" rx="2" fill="#ffd60a"/>
+            <path d="M58 92 H112 M62 98 H104" stroke="#00e5ff" stroke-width="2.5" stroke-linecap="round"/>
+          `;
+        case "bolt":
+          return `
+            <circle cx="85" cy="86" r="24" fill="none" stroke="#ff2a85" stroke-width="2" stroke-dasharray="5 3"/>
+            <polygon points="88,63 72,89 84,89 81,109 99,82 87,82" fill="#ffd60a" stroke="#00e5ff" stroke-width="1.5"/>
+          `;
+        case "drift":
+          return `
+            <path d="M55 96 Q85 68 116 74" fill="none" stroke="#00e5ff" stroke-width="3" stroke-linecap="round"/>
+            <path d="M58 103 Q88 77 115 83" fill="none" stroke="#ff2a85" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="67" cy="99" r="6" fill="none" stroke="#ffd60a" stroke-width="2.2"/>
+            <circle cx="101" cy="88" r="6" fill="none" stroke="#ffd60a" stroke-width="2.2"/>
+          `;
+        case "grid":
+          return `
+            <rect x="63" y="64" width="44" height="44" rx="5" fill="none" stroke="#00e5ff" stroke-width="2"/>
+            <line x1="63" y1="79" x2="107" y2="79" stroke="#ff2a85" stroke-width="1.8"/>
+            <line x1="63" y1="93" x2="107" y2="93" stroke="#ff2a85" stroke-width="1.8"/>
+            <line x1="78" y1="64" x2="78" y2="108" stroke="#ffd60a" stroke-width="1.8"/>
+            <line x1="92" y1="64" x2="92" y2="108" stroke="#ffd60a" stroke-width="1.8"/>
+          `;
+        case "aura":
+          return `
+            <circle cx="85" cy="86" r="22" fill="none" stroke="#ff2a85" stroke-width="3"/>
+            <circle cx="85" cy="86" r="14" fill="none" stroke="#00e5ff" stroke-width="2"/>
+            <circle cx="85" cy="86" r="6" fill="#ffd60a"/>
+          `;
+        case "arcade":
+        default:
+          return `
+            <rect x="65" y="88" width="40" height="16" rx="4" fill="#222630" stroke="#00e5ff" stroke-width="2"/>
+            <line x1="78" y1="88" x2="75" y2="73" stroke="#ffd60a" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="75" cy="72" r="5" fill="#ff2a85"/>
+            <circle cx="93" cy="95" r="3" fill="#00e5ff"/>
+            <circle cx="100" cy="95" r="3" fill="#ffd60a"/>
+          `;
+      }
+    }
+
+    function renderTeeSVG(productId, artType, colorName) {
+      const isWhite = colorName === "Blanco";
+      const shirtFill = isWhite ? "#f3f5f8" : "#15181e";
+      const shirtStroke = isWhite ? "#cbd5e1" : "#384152";
+      const collarFill = isWhite ? "#e2e8f0" : "#0b0d10";
+
+      return `
+        <svg class="tee-svg" viewBox="0 0 170 165" aria-label="Remera ${colorName}">
+          <path
+            d="M52 24 L68 16 Q85 26 102 16 L118 24 L152 46 L138 72 L118 59 L118 148 L52 148 L52 59 L32 72 L18 46 Z"
+            fill="${shirtFill}"
+            stroke="${shirtStroke}"
+            stroke-width="2.5"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M68 16 Q85 29 102 16 Q85 22 68 16 Z"
+            fill="${collarFill}"
+          />
+          ${renderDTFArtwork(artType)}
+        </svg>
+      `;
+    }
+
+    function applyConfigLinks() {
+      const waClean = CONFIG.SELLER_PHONE.replace(/\D/g, "");
+      const waUrl = `https://wa.me/${waClean}`;
+      document.getElementById("waDirectLink").href = waUrl;
+      document.getElementById("footerWa").href = waUrl;
+      document.getElementById("igLink").href = CONFIG.INSTAGRAM_URL;
+      document.getElementById("footerIg").href = CONFIG.INSTAGRAM_URL;
+      document.getElementById("yearSpan").textContent = new Date().getFullYear();
+    }
+
+    function renderCatalog() {
+      const filtered = activeCategory === "todos"
+        ? PRODUCTS
+        : PRODUCTS.filter((p) => p.category === activeCategory);
+
+      catalogGrid.innerHTML = filtered.map((prod) => {
+        const sizeOpts = SIZES.map((s) => `<option value="${s}">${s}</option>`).join("");
+        const colorOpts = TEE_COLORS.map((c) => `<option value="${c}">${c}</option>`).join("");
+
+        return `
+          <article class="product-card" data-id="${prod.id}">
+            <div>
+              <div class="mockup-box">
+                <span class="dtf-badge">DTF</span>
+                <div id="tee-wrap-${prod.id}">
+                  ${renderTeeSVG(prod.id, prod.artType, "Negro")}
+                </div>
+              </div>
+              <div class="product-body">
+                <div class="product-top">
+                  <h3 class="product-title">${prod.name}</h3>
+                  <span class="product-price">${formatMoney(prod.price)}</span>
+                </div>
+                <p class="product-desc">${prod.desc}</p>
+                <div class="selectors">
+                  <div>
+                    <label class="mini-lbl" for="size-${prod.id}">Talle</label>
+                    <select id="size-${prod.id}">${sizeOpts}</select>
+                  </div>
+                  <div>
+                    <label class="mini-lbl" for="color-${prod.id}">Color</label>
+                    <select id="color-${prod.id}" onchange="updateTeePreview('${prod.id}', this.value)">${colorOpts}</select>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div style="padding: 0 14px 14px;">
+              <button type="button" class="btn btn-primary" style="width: 100%;" onclick="addToCart('${prod.id}')">
+                Agregar al carrito
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    window.updateTeePreview = function(productId, colorValue) {
+      const prod = PRODUCTS.find((p) => p.id === productId);
+      const wrap = document.getElementById(`tee-wrap-${productId}`);
+      if (!prod || !wrap) return;
+      wrap.innerHTML = renderTeeSVG(productId, prod.artType, colorValue);
+    };
+
+    window.addToCart = function(productId) {
+      const prod = PRODUCTS.find((p) => p.id === productId);
+      if (!prod) return;
+
+      const size = document.getElementById(`size-${productId}`).value;
+      const color = document.getElementById(`color-${productId}`).value;
+
+      const existing = cart.find(
+        (item) => item.id === prod.id && item.size === size && item.color === color
+      );
+
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          id: prod.id,
+          name: prod.name,
+          price: prod.price,
+          size,
+          color,
+          qty: 1
+        });
+      }
+
+      renderCart();
+      openCart();
+    };
+
+    window.changeQty = function(index, delta) {
+      if (!cart[index]) return;
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      renderCart();
+    };
+
+    function renderCart() {
+      const totalItems = cart.reduce((acc, item) => acc + item.qty, 0);
+      const totalPrice = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+
+      cartCount.textContent = totalItems;
+      cartTotal.textContent = formatMoney(totalPrice);
+
+      if (cart.length === 0) {
+        cartItemsContainer.innerHTML = `
+          <p style="color: var(--text-muted); font-size: 0.88rem; text-align: center; padding: 18px 0;">
+            Tu carrito está vacío. Agregá alguna remera para armar tu pedido.
+          </p>
+        `;
+        return;
+      }
+
+      cartItemsContainer.innerHTML = cart.map((item, idx) => `
+        <div class="cart-item">
+          <div>
+            <div class="cart-item-title">${item.name}</div>
+            <div class="cart-item-meta">Talle ${item.size} · ${item.color} · ${formatMoney(item.price)} c/u</div>
+          </div>
+          <div class="qty-controls">
+            <button type="button" class="qty-btn" onclick="changeQty(${idx}, -1)">-</button>
+            <span style="min-width: 18px; text-align: center; font-weight: 700;">${item.qty}</span>
+            <button type="button" class="qty-btn" onclick="changeQty(${idx}, 1)">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openCart() {
+      cartDrawer.classList.add("open");
+      cartDrawer.setAttribute("aria-hidden", "false");
+    }
+
+    function closeCart() {
+      cartDrawer.classList.remove("open");
+      cartDrawer.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("openCartBtn").addEventListener("click", openCart);
+    document.getElementById("closeCartBtn").addEventListener("click", closeCart);
+    cartDrawer.addEventListener("click", (e) => {
+      if (e.target === cartDrawer) closeCart();
+    });
+
+    document.getElementById("filterBar").addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeCategory = btn.dataset.cat;
+      renderCatalog();
+    });
+
+    function buildOrderMessage(customer) {
+      const totalPrice = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+      const lines = cart.map(
+        (item) => `- ${item.qty}x ${item.name} (Talle ${item.size}, ${item.color}) = ${formatMoney(item.price * item.qty)}`
+      );
+
+      return [
+        `Nuevo pedido DTF de: ${customer.name}`,
+        `Tel cliente: ${customer.phone}`,
+        customer.city ? `Ubicacion: ${customer.city}` : null,
+        `Detalle:`,
+        ...lines,
+        `Total: ${formatMoney(totalPrice)}`,
+        customer.notes ? `Nota: ${customer.notes}` : null
+      ].filter(Boolean).join("\n");
+    }
+
+    orderForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      formStatus.className = "status-msg";
+
+      if (cart.length === 0) {
+        formStatus.textContent = "Agregá al menos una remera al carrito antes de enviar.";
+        formStatus.classList.add("err");
+        return;
+      }
+
+      const customer = {
+        name: document.getElementById("customerName").value.trim(),
+        phone: document.getElementById("customerPhone").value.trim(),
+        city: document.getElementById("customerCity").value.trim(),
+        notes: document.getElementById("customerNotes").value.trim()
+      };
+
+      if (!customer.name || !customer.phone) {
+        formStatus.textContent = "Completá tu nombre y teléfono para enviar el pedido.";
+        formStatus.classList.add("err");
+        return;
+      }
+
+      const message = buildOrderMessage(customer);
+
+      if (CONFIG.WEBHOOK_URL) {
+        try {
+          await fetch(CONFIG.WEBHOOK_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              recipientPhone: CONFIG.SELLER_PHONE,
+              customer,
+              items: cart,
+              message
+            })
+          });
+        } catch (_) {}
+      }
+
+      const waClean = CONFIG.SELLER_PHONE.replace(/\D/g, "");
+      const encoded = encodeURIComponent(message);
+
+      if (CONFIG.SELLER_SMS_NUMBER) {
+        window.location.href = `sms:${CONFIG.SELLER_SMS_NUMBER}?body=${encoded}`;
+      } else {
+        window.open(`https://wa.me/${waClean}?text=${encoded}`, "_blank", "noopener,noreferrer");
+      }
+
+      formStatus.textContent = `Pedido de ${customer.name} listo para enviarse al 3447553959.`;
+      formStatus.classList.add("ok");
+    });
+
+    applyConfigLinks();
+    renderCatalog();
+    renderCart();
+  </script>
+</body>
+</html>

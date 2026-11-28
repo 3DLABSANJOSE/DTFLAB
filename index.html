@@ -150,7 +150,7 @@
     }
 
     .hero {
-      padding: 32px 0 24px;
+      padding: 28px 0 24px;
       border-bottom: 1px solid var(--border);
     }
 
@@ -158,13 +158,14 @@
       display: grid;
       grid-template-columns: 1fr;
       gap: 20px;
-      align-items: center;
+      align-items: stretch;
     }
 
-    @media (min-width: 820px) {
+    @media (min-width: 860px) {
       .hero-grid {
-        grid-template-columns: 1.3fr 0.7fr;
-        padding: 16px 0;
+        grid-template-columns: 1.25fr 0.75fr;
+        align-items: center;
+        padding: 12px 0;
       }
     }
 
@@ -183,7 +184,7 @@
     }
 
     .hero h1 {
-      font-size: clamp(1.65rem, 4vw, 2.6rem);
+      font-size: clamp(1.65rem, 4vw, 2.55rem);
       line-height: 1.15;
       font-weight: 900;
       margin-bottom: 10px;
@@ -216,6 +217,57 @@
       border: 1px solid var(--border);
       padding: 5px 10px;
       border-radius: 6px;
+    }
+
+    .hero-side {
+      display: grid;
+      gap: 14px;
+    }
+
+    /* Marco vistoso y sin deformación para fondo.png */
+    .dtf-showcase {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 229, 255, 0.28);
+      background: #14171f;
+      aspect-ratio: 16 / 10;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .dtf-showcase img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .dtf-showcase-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 24px 14px 12px;
+      background: linear-gradient(to top, rgba(12, 14, 19, 0.92), rgba(12, 14, 19, 0.35) 65%, transparent);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .dtf-showcase-caption strong {
+      font-size: 0.84rem;
+      color: #fff;
+      letter-spacing: 0.3px;
+    }
+
+    .dtf-showcase-pill {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: #090b0e;
+      background: var(--yellow);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
 
     .hero-panel {
@@ -585,15 +637,25 @@
           </div>
         </div>
 
-        <aside class="hero-panel">
-          <h2>¿Cómo funciona tu pedido?</h2>
-          <ul>
-            <li>1. Elegí diseño, talle y color de remera.</li>
-            <li>2. Sumá las unidades que quieras al carrito.</li>
-            <li>3. Completá tu nombre y datos de contacto.</li>
-            <li>4. Al enviar, sale el pedido directo al vendedor (3447553959).</li>
-          </ul>
-        </aside>
+        <div class="hero-side">
+          <div class="dtf-showcase">
+            <img src="fondo.png" alt="Pliego y rollo de estampas DTF coloridas" />
+            <div class="dtf-showcase-caption">
+              <strong>Pliegos DTF Full Color</strong>
+              <span class="dtf-showcase-pill">Tinta + Polvo</span>
+            </div>
+          </div>
+
+          <aside class="hero-panel">
+            <h2>¿Cómo funciona tu pedido?</h2>
+            <ul>
+              <li>1. Elegí diseño, talle y color de remera.</li>
+              <li>2. Sumá las unidades que quieras al carrito.</li>
+              <li>3. Completá tu nombre y datos de contacto.</li>
+              <li>4. Al enviar, sale el pedido directo al vendedor (3447553959).</li>
+            </ul>
+          </aside>
+        </div>
       </div>
     </section>
 

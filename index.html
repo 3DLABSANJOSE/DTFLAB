@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DTF LAB — Remeras Estampadas</title>
+  <title>DTF LAB — Remeras Estampadas y Simulador IA</title>
   <style>
     :root {
       --bg-dark: #0f1115;
@@ -109,12 +109,17 @@
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
-      transition: transform 0.12s ease, border-color 0.15s ease;
+      transition: transform 0.12s ease, border-color 0.15s ease, opacity 0.15s ease;
     }
 
-    .btn:hover {
+    .btn:hover:not(:disabled) {
       transform: translateY(-1px);
       border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
     }
 
     .btn-ig {
@@ -131,6 +136,13 @@
       background: linear-gradient(135deg, var(--magenta), #c81d68);
       border: none;
       color: #fff;
+    }
+
+    .btn-ai {
+      background: linear-gradient(135deg, #00b4d8, #0077b6);
+      border: none;
+      color: #fff;
+      font-weight: 700;
     }
 
     .btn-cart {
@@ -208,6 +220,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
+      margin-bottom: 18px;
     }
 
     .chip {
@@ -224,7 +237,6 @@
       gap: 14px;
     }
 
-    /* Marco vistoso y sin deformación para fondo.png */
     .dtf-showcase {
       position: relative;
       border-radius: 14px;
@@ -257,7 +269,6 @@
     .dtf-showcase-caption strong {
       font-size: 0.84rem;
       color: #fff;
-      letter-spacing: 0.3px;
     }
 
     .dtf-showcase-pill {
@@ -267,28 +278,185 @@
       background: var(--yellow);
       padding: 2px 8px;
       border-radius: 999px;
-      white-space: nowrap;
     }
 
-    .hero-panel {
+    .simulator-section {
+      margin: 32px 0;
       background: var(--bg-card);
+      border: 1px solid rgba(0, 229, 255, 0.25);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+    }
+
+    .sim-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sim-header h2 {
+      font-size: 1.35rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ai-pill {
+      font-size: 0.72rem;
+      background: rgba(0, 229, 255, 0.15);
+      color: var(--cyan);
+      border: 1px solid rgba(0, 229, 255, 0.4);
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .sim-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 900px) {
+      .sim-layout {
+        grid-template-columns: 340px 1fr;
+      }
+    }
+
+    .sim-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      background: var(--bg-elevated);
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .upload-zone {
+      border: 2px dashed rgba(0, 229, 255, 0.4);
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+      background: rgba(0, 229, 255, 0.04);
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+      display: block;
+    }
+
+    .upload-zone:hover {
+      background: rgba(0, 229, 255, 0.09);
+      border-color: var(--cyan);
+    }
+
+    .upload-zone p {
+      font-size: 0.85rem;
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .upload-zone span {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .ai-status-box {
+      font-size: 0.8rem;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(255, 214, 10, 0.1);
+      border: 1px solid rgba(255, 214, 10, 0.3);
+      color: var(--yellow);
+      display: none;
+    }
+
+    .ai-status-box.active {
+      display: block;
+    }
+
+    .color-swatches {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .swatch {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+
+    .swatch.active {
+      transform: scale(1.15);
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 2px var(--bg-elevated), 0 0 0 4px var(--cyan);
+    }
+
+    .sim-stage {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    @media (min-width: 600px) {
+      .sim-stage {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .tee-view-card {
+      background: radial-gradient(circle at top, #282d3a, #12141a);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      min-height: 280px;
+      justify-content: center;
     }
 
-    .hero-panel h2 {
-      font-size: 0.95rem;
-      margin-bottom: 8px;
-      color: var(--yellow);
-    }
-
-    .hero-panel ul {
-      list-style: none;
-      font-size: 0.86rem;
+    .view-label {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
       color: var(--text-muted);
-      display: grid;
-      gap: 6px;
+      background: rgba(0, 0, 0, 0.55);
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+
+    .sim-svg-box {
+      width: 100%;
+      max-width: 260px;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sim-svg-box svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.55));
     }
 
     .section-head {
@@ -297,7 +465,7 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
-      margin: 24px 0 16px;
+      margin: 28px 0 16px;
     }
 
     .section-head h2 {
@@ -432,20 +600,27 @@
 
     label.mini-lbl {
       display: block;
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       color: var(--text-muted);
-      margin-bottom: 3px;
+      margin-bottom: 4px;
+      font-weight: 600;
     }
 
-    select, input, textarea {
+    select, input[type="text"], input[type="tel"], textarea {
       width: 100%;
       padding: 8px 10px;
       border-radius: 8px;
       border: 1px solid var(--border);
-      background: var(--bg-elevated);
+      background: var(--bg-card);
       color: var(--text-main);
       font-size: 0.86rem;
       font-family: inherit;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--cyan);
+      cursor: pointer;
     }
 
     .drawer-backdrop {
@@ -607,6 +782,7 @@
       </div>
 
       <div class="nav-actions">
+        <a href="#simulador" class="btn btn-ai">Simulador IA</a>
         <a id="igLink" href="https://instagram.com/tu_usuario" target="_blank" rel="noopener noreferrer" class="btn btn-ig">
           Instagram
         </a>
@@ -627,14 +803,15 @@
           <span class="hero-tag">Estampado DTF · Alta Definición</span>
           <h1>Remeras estampadas con <span>colores vivos</span> y tacto suave</h1>
           <p>
-            Diseños urbanos, anime, motor y cultura pop estampados en DTF sobre algodón peinado.
-            Armá tu pedido en segundos y enviá tus datos para coordinar.
+            Elegí diseños de nuestro catálogo o subí tu propio logo en nuestro simulador para ver cómo queda
+            estampado en la sisa y en la espalda.
           </p>
           <div class="hero-chips">
             <span class="chip">Talles S al XXL</span>
-            <span class="chip">Lavado resistente</span>
+            <span class="chip">Simulador frente + espalda</span>
             <span class="chip">Envíos y retiros</span>
           </div>
+          <a href="#simulador" class="btn btn-primary">Probar mi logo en una remera →</a>
         </div>
 
         <div class="hero-side">
@@ -645,22 +822,96 @@
               <span class="dtf-showcase-pill">Tinta + Polvo</span>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
 
-          <aside class="hero-panel">
-            <h2>¿Cómo funciona tu pedido?</h2>
-            <ul>
-              <li>1. Elegí diseño, talle y color de remera.</li>
-              <li>2. Sumá las unidades que quieras al carrito.</li>
-              <li>3. Completá tu nombre y datos de contacto.</li>
-              <li>4. Al enviar, sale el pedido directo al vendedor (3447553959).</li>
-            </ul>
-          </aside>
+    <section class="simulator-section" id="simulador">
+      <div class="sim-header">
+        <h2>Simulador de Remera Personalizada <span class="ai-pill">IA Quita-Fondo</span></h2>
+        <span style="font-size: 0.82rem; color: var(--text-muted);">Subí tu imagen y mirá cómo queda en sisa y espalda</span>
+      </div>
+
+      <div class="sim-layout">
+        <div class="sim-controls">
+          <div>
+            <label class="mini-lbl">1. Subí tu logo o imagen</label>
+            <label class="upload-zone" for="logoUploadInput">
+              <p id="uploadFileName">📁 Tocar para elegir imagen</p>
+              <span>PNG, JPG o WebP</span>
+              <input type="file" id="logoUploadInput" accept="image/*" style="display: none;" />
+            </label>
+          </div>
+
+          <div id="aiStatusBox" class="ai-status-box"></div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px;">
+            <button type="button" id="btnRemoveBg" class="btn btn-ai" disabled style="font-size: 0.78rem; padding: 7px 8px;">
+              ✨ Quitar fondo IA
+            </button>
+            <button type="button" id="btnToggleOriginal" class="btn" disabled style="font-size: 0.78rem; padding: 7px 8px;">
+              Ver original
+            </button>
+          </div>
+
+          <div>
+            <label class="mini-lbl">2. Color de la remera</label>
+            <div class="color-swatches" id="simColorSwatches">
+              <button type="button" class="swatch active" data-name="Negro" data-fill="#15181e" data-stroke="#384152" data-collar="#0b0d10" style="background: #15181e;" title="Negro"></button>
+              <button type="button" class="swatch" data-name="Blanco" data-fill="#f3f5f8" data-stroke="#cbd5e1" data-collar="#cbd5e1" style="background: #f3f5f8;" title="Blanco"></button>
+              <button type="button" class="swatch" data-name="Gris Melange" data-fill="#6b7280" data-stroke="#4b5563" data-collar="#4b5563" style="background: #6b7280;" title="Gris Melange"></button>
+              <button type="button" class="swatch" data-name="Azul Marino" data-fill="#172554" data-stroke="#1e3a8a" data-collar="#0f172a" style="background: #172554;" title="Azul Marino"></button>
+              <button type="button" class="swatch" data-name="Rojo" data-fill="#991b1b" data-stroke="#7f1d1d" data-collar="#450a0a" style="background: #991b1b;" title="Rojo"></button>
+              <button type="button" class="swatch" data-name="Verde Militar" data-fill="#365314" data-stroke="#3f6212" data-collar="#1a2e05" style="background: #365314;" title="Verde Militar"></button>
+            </div>
+          </div>
+
+          <div class="selectors">
+            <div>
+              <label class="mini-lbl" for="simNeckSelect">3. Tipo de cuello</label>
+              <select id="simNeckSelect">
+                <option value="round">Cuello Redondo</option>
+                <option value="vneck">Cuello en V</option>
+              </select>
+            </div>
+            <div>
+              <label class="mini-lbl" for="simSizeSelect">4. Talle</label>
+              <select id="simSizeSelect">
+                <option value="S">S</option>
+                <option value="M" selected>M</option>
+                <option value="L">L</option>
+                <option value="XL">XL</option>
+                <option value="XXL">XXL</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="mini-lbl" for="backScaleRange">5. Tamaño estampa espalda</label>
+            <input type="range" id="backScaleRange" min="45" max="90" value="72" />
+          </div>
+
+          <button type="button" id="addCustomToCartBtn" class="btn btn-primary" style="width: 100%; margin-top: 4px;">
+            Agregar diseño al carrito ($22.000)
+          </button>
+        </div>
+
+        <div class="sim-stage">
+          <div class="tee-view-card">
+            <span class="view-label">Frente · Logo en Sisa</span>
+            <div class="sim-svg-box" id="simFrontContainer"></div>
+          </div>
+
+          <div class="tee-view-card">
+            <span class="view-label">Espalda · Estampa Grande</span>
+            <div class="sim-svg-box" id="simBackContainer"></div>
+          </div>
         </div>
       </div>
     </section>
 
     <div class="section-head">
-      <h2>Catálogo de Remeras</h2>
+      <h2>Catálogo de Remeras Listas</h2>
       <div class="filters" id="filterBar">
         <button type="button" class="filter-btn active" data-cat="todos">Todos</button>
         <button type="button" class="filter-btn" data-cat="urbano">Urbano</button>
@@ -707,7 +958,7 @@
 
           <div>
             <label class="mini-lbl" for="customerNotes">Aclaraciones del pedido</label>
-            <textarea id="customerNotes" name="customerNotes" rows="2" placeholder="Ej: Estampa más grande en espalda..."></textarea>
+            <textarea id="customerNotes" name="customerNotes" rows="2" placeholder="Ej: Te envío el archivo del logo por acá..."></textarea>
           </div>
 
           <button type="submit" class="btn btn-primary">Enviar pedido al vendedor</button>
@@ -789,8 +1040,31 @@
     const SIZES = ["S", "M", "L", "XL", "XXL"];
     const TEE_COLORS = ["Negro", "Blanco"];
 
+    const defaultLogoSvg = "data:image/svg+xml;utf8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="50" fill="none" stroke="#00e5ff" stroke-width="6" stroke-dasharray="14 6"/>
+        <polygon points="60,22 92,82 28,82" fill="#ff2a85"/>
+        <text x="60" y="74" font-family="sans-serif" font-weight="900" font-size="18" fill="#ffd60a" text-anchor="middle">TU LOGO</text>
+      </svg>
+    `);
+
+    const simState = {
+      colorName: "Negro",
+      fill: "#15181e",
+      stroke: "#384152",
+      collar: "#0b0d10",
+      neck: "round",
+      backScale: 72,
+      tolerance: 42,
+      originalDataUrl: null,
+      transparentDataUrl: null,
+      activeImageUrl: defaultLogoSvg,
+      fileName: ""
+    };
+
     let cart = [];
     let activeCategory = "todos";
+    let aiRemoveBgFn = null;
 
     const catalogGrid = document.getElementById("catalogGrid");
     const cartDrawer = document.getElementById("cartDrawer");
@@ -799,6 +1073,265 @@
     const cartTotal = document.getElementById("cartTotal");
     const orderForm = document.getElementById("orderForm");
     const formStatus = document.getElementById("formStatus");
+    const aiStatusBox = document.getElementById("aiStatusBox");
+    const btnRemoveBg = document.getElementById("btnRemoveBg");
+    const btnToggleOriginal = document.getElementById("btnToggleOriginal");
+
+    function setAiStatus(text, show = true) {
+      aiStatusBox.textContent = text;
+      aiStatusBox.classList.toggle("active", show);
+    }
+
+    function renderSimulatorViews() {
+      const frontContainer = document.getElementById("simFrontContainer");
+      const backContainer = document.getElementById("simBackContainer");
+      if (!frontContainer || !backContainer) return;
+
+      const frontCollarPath = simState.neck === "vneck"
+        ? "M76 26 L100 56 L124 26 Q100 32 76 26 Z"
+        : "M76 26 Q100 44 124 26 Q100 34 76 26 Z";
+
+      const backCollarPath = "M76 26 Q100 33 124 26 Q100 29 76 26 Z";
+
+      const backW = simState.backScale;
+      const backH = simState.backScale;
+      const backX = 100 - (backW / 2);
+      const backY = 56;
+
+      frontContainer.innerHTML = `
+        <svg viewBox="0 0 200 200">
+          <path
+            d="M60 35 L76 26 Q100 40 124 26 L140 35 L182 62 L165 92 L140 76 L140 182 L60 182 L60 76 L35 92 L18 62 Z"
+            fill="${simState.fill}"
+            stroke="${simState.stroke}"
+            stroke-width="2.5"
+            stroke-linejoin="round"
+          />
+          <path d="${frontCollarPath}" fill="${simState.collar}" stroke="${simState.stroke}" stroke-width="1.2"/>
+          <image
+            href="${simState.activeImageUrl}"
+            x="108"
+            y="64"
+            width="25"
+            height="25"
+            preserveAspectRatio="xMidYMid meet"
+          />
+        </svg>
+      `;
+
+      backContainer.innerHTML = `
+        <svg viewBox="0 0 200 200">
+          <path
+            d="M60 35 L76 26 Q100 32 124 26 L140 35 L182 62 L165 92 L140 76 L140 182 L60 182 L60 76 L35 92 L18 62 Z"
+            fill="${simState.fill}"
+            stroke="${simState.stroke}"
+            stroke-width="2.5"
+            stroke-linejoin="round"
+          />
+          <path d="${backCollarPath}" fill="${simState.collar}" stroke="${simState.stroke}" stroke-width="1.2"/>
+          <image
+            href="${simState.activeImageUrl}"
+            x="${backX}"
+            y="${backY}"
+            width="${backW}"
+            height="${backH}"
+            preserveAspectRatio="xMidYMid meet"
+          />
+        </svg>
+      `;
+    }
+
+    function removeBackgroundSmartCanvas(dataUrl, tolerance = 42) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          const ctx = canvas.getContext("2d");
+          canvas.width = img.width;
+          canvas.height = img.height;
+          ctx.drawImage(img, 0, 0);
+
+          const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+          const data = imgData.data;
+          const w = canvas.width;
+          const h = canvas.height;
+
+          const corners = [
+            0,
+            (w - 1) * 4,
+            ((h - 1) * w) * 4,
+            ((h - 1) * w + (w - 1)) * 4
+          ];
+
+          let bgR = 0, bgG = 0, bgB = 0;
+          corners.forEach((idx) => {
+            bgR += data[idx];
+            bgG += data[idx + 1];
+            bgB += data[idx + 2];
+          });
+          bgR /= 4;
+          bgG /= 4;
+          bgB /= 4;
+
+          const visited = new Uint8Array(w * h);
+          const stack = [];
+
+          for (let x = 0; x < w; x++) {
+            stack.push(x, (h - 1) * w + x);
+          }
+          for (let y = 0; y < h; y++) {
+            stack.push(y * w, y * w + (w - 1));
+          }
+
+          const tolSq = tolerance * tolerance * 3;
+          const softSq = (tolerance + 18) * (tolerance + 18) * 3;
+
+          while (stack.length > 0) {
+            const pos = stack.pop();
+            if (visited[pos]) continue;
+            visited[pos] = 1;
+
+            const i = pos * 4;
+            const dr = data[i] - bgR;
+            const dg = data[i + 1] - bgG;
+            const db = data[i + 2] - bgB;
+            const distSq = dr * dr + dg * dg + db * db;
+
+            if (distSq <= softSq) {
+              if (distSq <= tolSq) {
+                data[i + 3] = 0;
+              } else {
+                const factor = (distSq - tolSq) / (softSq - tolSq);
+                data[i + 3] = Math.round(data[i + 3] * factor);
+              }
+
+              const x = pos % w;
+              const y = (pos - x) / w;
+              if (x > 0 && !visited[pos - 1]) stack.push(pos - 1);
+              if (x < w - 1 && !visited[pos + 1]) stack.push(pos + 1);
+              if (y > 0 && !visited[pos - w]) stack.push(pos - w);
+              if (y < h - 1 && !visited[pos + w]) stack.push(pos + w);
+            }
+          }
+
+          ctx.putImageData(imgData, 0, 0);
+          resolve(canvas.toDataURL("image/png"));
+        };
+        img.onerror = reject;
+        img.src = dataUrl;
+      });
+    }
+
+    async function processBackgroundRemoval() {
+      if (!simState.originalDataUrl) return;
+      try {
+        btnRemoveBg.disabled = true;
+        btnToggleOriginal.disabled = true;
+        setAiStatus("⏳ Procesando recorte de fondo...");
+
+        let cleanUrl = null;
+
+        if (window.location.protocol.startsWith("http")) {
+          try {
+            if (!aiRemoveBgFn) {
+              const mod = await import("https://esm.sh/@imgly/background-removal@1.4.5");
+              aiRemoveBgFn = mod.removeBackground;
+            }
+            const blob = await aiRemoveBgFn(simState.originalDataUrl);
+            cleanUrl = URL.createObjectURL(blob);
+          } catch (_) {
+            cleanUrl = null;
+          }
+        }
+
+        if (!cleanUrl) {
+          cleanUrl = await removeBackgroundSmartCanvas(simState.originalDataUrl, simState.tolerance);
+        }
+
+        simState.transparentDataUrl = cleanUrl;
+        simState.activeImageUrl = cleanUrl;
+
+        renderSimulatorViews();
+        setAiStatus("✅ ¡Fondo quitado! Ya podés ver tu logo limpio sobre la remera.");
+        btnToggleOriginal.textContent = "Ver original";
+        btnToggleOriginal.disabled = false;
+        btnRemoveBg.disabled = false;
+      } catch (err) {
+        console.error(err);
+        setAiStatus("⚠️ No se pudo procesar la imagen. Se mantiene la original.");
+        btnRemoveBg.disabled = false;
+      }
+    }
+
+    document.getElementById("logoUploadInput").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+
+      simState.fileName = file.name;
+      simState.transparentDataUrl = null;
+      document.getElementById("uploadFileName").textContent = "🖼️ " + file.name;
+
+      const reader = new FileReader();
+      reader.onload = async (ev) => {
+        simState.originalDataUrl = ev.target.result;
+        simState.activeImageUrl = simState.originalDataUrl;
+        renderSimulatorViews();
+        btnRemoveBg.disabled = false;
+        await processBackgroundRemoval();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    btnRemoveBg.addEventListener("click", processBackgroundRemoval);
+
+    btnToggleOriginal.addEventListener("click", () => {
+      if (!simState.originalDataUrl || !simState.transparentDataUrl) return;
+      if (simState.activeImageUrl === simState.transparentDataUrl) {
+        simState.activeImageUrl = simState.originalDataUrl;
+        btnToggleOriginal.textContent = "Ver sin fondo IA";
+      } else {
+        simState.activeImageUrl = simState.transparentDataUrl;
+        btnToggleOriginal.textContent = "Ver original";
+      }
+      renderSimulatorViews();
+    });
+
+    document.getElementById("simColorSwatches").addEventListener("click", (e) => {
+      const btn = e.target.closest(".swatch");
+      if (!btn) return;
+      document.querySelectorAll(".swatch").forEach((s) => s.classList.remove("active"));
+      btn.classList.add("active");
+
+      simState.colorName = btn.dataset.name;
+      simState.fill = btn.dataset.fill;
+      simState.stroke = btn.dataset.stroke;
+      simState.collar = btn.dataset.collar;
+      renderSimulatorViews();
+    });
+
+    document.getElementById("simNeckSelect").addEventListener("change", (e) => {
+      simState.neck = e.target.value;
+      renderSimulatorViews();
+    });
+
+    document.getElementById("backScaleRange").addEventListener("input", (e) => {
+      simState.backScale = Number(e.target.value);
+      renderSimulatorViews();
+    });
+
+    document.getElementById("addCustomToCartBtn").addEventListener("click", () => {
+      const size = document.getElementById("simSizeSelect").value;
+      const neckLabel = simState.neck === "vneck" ? "Cuello en V" : "Cuello Redondo";
+      const fileLabel = simState.fileName ? `Archivo: ${simState.fileName}` : "Logo propio";
+
+      window.addCustomProductToCart({
+        id: `custom-${simState.colorName}-${simState.neck}-${size}-${simState.fileName || "default"}`,
+        name: `Remera Personalizada (${neckLabel} · Sisa + Espalda ${simState.backScale}% · ${fileLabel})`,
+        price: 22000,
+        size: size,
+        color: simState.colorName
+      });
+    });
 
     function formatMoney(amount) {
       return "$" + Number(amount).toLocaleString("es-AR");
@@ -936,6 +1469,24 @@
       const wrap = document.getElementById(`tee-wrap-${productId}`);
       if (!prod || !wrap) return;
       wrap.innerHTML = renderTeeSVG(productId, prod.artType, colorValue);
+    };
+
+    window.addCustomProductToCart = function(customItem) {
+      const existing = cart.find(
+        (item) => item.id === customItem.id && item.size === customItem.size && item.color === customItem.color
+      );
+
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          ...customItem,
+          qty: 1
+        });
+      }
+
+      renderCart();
+      openCart();
     };
 
     window.addToCart = function(productId) {
@@ -1102,6 +1653,7 @@
     });
 
     applyConfigLinks();
+    renderSimulatorViews();
     renderCatalog();
     renderCart();
   </script>
